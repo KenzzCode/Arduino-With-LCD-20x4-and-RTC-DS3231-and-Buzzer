@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Solsticee",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 125.4, "left": -67.8, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 157.8, "left": 345.7, "attrs": {} },
+    { "type": "wokwi-lcd2004", "id": "lcd1", "top": -174.44, "left": 54.4, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": -113.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "bz1:2", "uno:8", "red", [ "v86.4", "h210.8" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v96", "h124.8", "v19.2" ] ],
+    [ "lcd1:RS", "uno:7", "green", [ "v0" ] ],
+    [ "lcd1:E", "uno:6", "green", [ "v0" ] ],
+    [ "lcd1:D4", "uno:5", "green", [ "v76.8", "h-28.8" ] ],
+    [ "lcd1:D5", "uno:4", "green", [ "v86.4", "h-38.3" ] ],
+    [ "lcd1:D6", "uno:3", "green", [ "v96", "h-38.2" ] ],
+    [ "lcd1:D7", "uno:2", "green", [ "v105.6", "h-38.1" ] ],
+    [ "lcd1:K", "rtc1:GND", "black", [ "v0" ] ],
+    [ "lcd1:A", "rtc1:5V", "red", [ "v134.4", "h115.1", "v57.6" ] ],
+    [ "rtc1:SDA", "uno:A4", "green", [ "h-134.4", "v134.1", "h-38.4" ] ],
+    [ "rtc1:SCL", "uno:A5", "green", [ "h-105.6", "v143.8", "h-57.6" ] ],
+    [ "rtc1:GND", "uno:GND.3", "black", [ "h-153.6", "v163.2", "h-86.4" ] ],
+    [ "rtc1:5V", "uno:5V", "red", [ "h-96", "v172.4", "h-163.2" ] ]
+  ],
+  "dependencies": {}
+}
